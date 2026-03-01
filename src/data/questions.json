@@ -1,0 +1,446 @@
+{
+  "topics": [
+    {
+      "id": "dsa",
+      "name": "DSA & Algorithms",
+      "icon": "Binary",
+      "description": "Data Structures, Algorithms, Time & Space Complexity",
+      "color": "#6366f1"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "icon": "Braces",
+      "description": "Core JS, ES6+, Async, Closures, Prototypes",
+      "color": "#eab308"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "icon": "Atom",
+      "description": "Components, Hooks, State Management, Lifecycle",
+      "color": "#06b6d4"
+    },
+    {
+      "id": "dbms",
+      "name": "DBMS & SQL",
+      "icon": "Database",
+      "description": "SQL Queries, Normalization, Transactions, Indexing",
+      "color": "#22c55e"
+    },
+    {
+      "id": "html-css",
+      "name": "HTML & CSS",
+      "icon": "Code",
+      "description": "Semantics, Flexbox, Grid, Responsive Design",
+      "color": "#f97316"
+    }
+  ],
+  "questions": [
+    {
+      "id": "dsa-001",
+      "topic": "dsa",
+      "difficulty": "easy",
+      "question": "What is the time complexity of binary search?",
+      "options": ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+      "correctAnswer": 1,
+      "explanation": "Binary search divides the search space in half with each iteration, resulting in logarithmic time complexity.",
+      "trapExplanations": {
+        "0": "O(n) is for linear search where you check every element. Binary search is faster because it eliminates half the elements each step.",
+        "2": "O(n²) typically occurs with nested loops like bubble sort. Binary search only does one comparison per iteration.",
+        "3": "O(1) means constant time regardless of input size. Binary search time still depends on input size, just logarithmically."
+      }
+    },
+    {
+      "id": "dsa-002",
+      "topic": "dsa",
+      "difficulty": "medium",
+      "question": "Which data structure uses LIFO (Last In First Out) principle?",
+      "options": ["Queue", "Stack", "Array", "Linked List"],
+      "correctAnswer": 1,
+      "explanation": "Stack follows LIFO - the last element added is the first one to be removed, like a stack of plates.",
+      "trapExplanations": {
+        "0": "Queue uses FIFO (First In First Out), like a line at a ticket counter. Stack is the opposite.",
+        "2": "Array is just a data structure for storing elements. It doesn't enforce any specific order of insertion/deletion.",
+        "3": "Linked List is a linear data structure but doesn't inherently follow LIFO or FIFO - it depends on implementation."
+      }
+    },
+    {
+      "id": "dsa-003",
+      "topic": "dsa",
+      "difficulty": "medium",
+      "question": "What is the worst-case time complexity of QuickSort?",
+      "options": ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
+      "correctAnswer": 1,
+      "explanation": "QuickSort's worst case is O(n²) when the pivot selection consistently results in unbalanced partitions (e.g., already sorted array with first element as pivot).",
+      "trapExplanations": {
+        "0": "O(n log n) is the average and best case for QuickSort, not the worst case. The question specifically asks for worst case.",
+        "2": "O(n) is not achievable for comparison-based sorting. Even the best sorting algorithms need at least O(n log n) for comparison sorts.",
+        "3": "O(log n) is impossible for sorting - you need to at least look at each element once, which is O(n)."
+      }
+    },
+    {
+      "id": "dsa-004",
+      "topic": "dsa",
+      "difficulty": "easy",
+      "question": "Which traversal of a Binary Search Tree gives elements in sorted order?",
+      "options": ["Preorder", "Postorder", "Inorder", "Level Order"],
+      "correctAnswer": 2,
+      "explanation": "Inorder traversal (Left → Root → Right) of a BST visits nodes in ascending sorted order due to BST property: left < root < right.",
+      "trapExplanations": {
+        "0": "Preorder (Root → Left → Right) visits root first, so you won't get sorted order. It's useful for copying trees.",
+        "1": "Postorder (Left → Right → Root) visits root last. It's useful for deleting trees but doesn't give sorted order.",
+        "3": "Level Order visits nodes level by level (BFS). It doesn't follow the BST property for sorted output."
+      }
+    },
+    {
+      "id": "dsa-005",
+      "topic": "dsa",
+      "difficulty": "hard",
+      "question": "What is the time complexity of inserting an element at the beginning of an ArrayList (dynamic array)?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "correctAnswer": 2,
+      "explanation": "Inserting at the beginning requires shifting all existing elements one position to the right, which takes O(n) time.",
+      "trapExplanations": {
+        "0": "O(1) is for inserting at the END of an ArrayList (amortized). Beginning insertion requires shifting all elements.",
+        "1": "O(log n) is not applicable here. There's no divide-and-conquer happening - just linear shifting.",
+        "3": "O(n²) would mean nested operations. We only do one pass to shift elements, so it's O(n)."
+      }
+    },
+    {
+      "id": "js-001",
+      "topic": "javascript",
+      "difficulty": "easy",
+      "question": "What will `typeof null` return in JavaScript?",
+      "options": ["'null'", "'undefined'", "'object'", "'boolean'"],
+      "correctAnswer": 2,
+      "explanation": "This is a historical bug in JavaScript. `typeof null` returns 'object' due to how types were represented in the original JS implementation.",
+      "trapExplanations": {
+        "0": "'null' would make sense logically, but JavaScript doesn't have a 'null' type in typeof. This is a famous JS quirk.",
+        "1": "'undefined' is returned for undefined values, not null. null and undefined are different primitives.",
+        "3": "'boolean' is only returned for true/false values. null is not a boolean."
+      }
+    },
+    {
+      "id": "js-002",
+      "topic": "javascript",
+      "difficulty": "medium",
+      "question": "What is the output of: `console.log([] == false)`?",
+      "options": ["true", "false", "undefined", "TypeError"],
+      "correctAnswer": 0,
+      "explanation": "Empty array [] is coerced to empty string '', then to 0. false is also coerced to 0. So 0 == 0 is true.",
+      "trapExplanations": {
+        "1": "You might think [] is truthy (which it is in boolean context), but == uses type coercion differently than boolean conversion.",
+        "2": "undefined is not returned from comparisons. Comparisons return boolean values.",
+        "3": "This is valid JavaScript syntax - no TypeError is thrown. JS coerces types during == comparison."
+      }
+    },
+    {
+      "id": "js-003",
+      "topic": "javascript",
+      "difficulty": "medium",
+      "question": "What is a closure in JavaScript?",
+      "options": [
+        "A function that calls itself",
+        "A function that has access to variables from its outer scope even after the outer function has returned",
+        "A function that takes another function as argument",
+        "A function that returns undefined"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A closure is created when a function 'remembers' and can access its lexical scope even when executed outside that scope.",
+      "trapExplanations": {
+        "0": "A function that calls itself is recursion, not closure. They are different concepts.",
+        "2": "A function that takes another function as argument is a higher-order function. Closures are about scope retention.",
+        "3": "Functions returning undefined has nothing to do with closures. Any function can return undefined."
+      }
+    },
+    {
+      "id": "js-004",
+      "topic": "javascript",
+      "difficulty": "hard",
+      "question": "What will be logged: `for(var i=0; i<3; i++) { setTimeout(() => console.log(i), 1000) }`?",
+      "options": ["0, 1, 2", "3, 3, 3", "undefined, undefined, undefined", "0, 0, 0"],
+      "correctAnswer": 1,
+      "explanation": "var is function-scoped, not block-scoped. By the time setTimeout callbacks run, the loop has finished and i is 3.",
+      "trapExplanations": {
+        "0": "0, 1, 2 would be correct if we used 'let' instead of 'var'. var doesn't create a new binding per iteration.",
+        "2": "i is definitely defined - it's declared with var which is hoisted. It won't be undefined.",
+        "3": "0, 0, 0 would require some other bug. Here i keeps incrementing until the condition fails at 3."
+      }
+    },
+    {
+      "id": "js-005",
+      "topic": "javascript",
+      "difficulty": "easy",
+      "question": "Which method adds elements to the end of an array?",
+      "options": ["unshift()", "push()", "pop()", "shift()"],
+      "correctAnswer": 1,
+      "explanation": "push() adds one or more elements to the end of an array and returns the new length.",
+      "trapExplanations": {
+        "0": "unshift() adds elements to the BEGINNING of an array, not the end.",
+        "2": "pop() REMOVES the last element from an array. It doesn't add elements.",
+        "3": "shift() REMOVES the first element from an array. It's the opposite of unshift()."
+      }
+    },
+    {
+      "id": "react-001",
+      "topic": "react",
+      "difficulty": "easy",
+      "question": "What hook is used to manage state in functional components?",
+      "options": ["useEffect", "useState", "useContext", "useRef"],
+      "correctAnswer": 1,
+      "explanation": "useState is the primary hook for adding state to functional components. It returns a state value and a setter function.",
+      "trapExplanations": {
+        "0": "useEffect is for side effects (data fetching, subscriptions, DOM updates), not state management.",
+        "2": "useContext is for consuming context values, not managing local component state.",
+        "3": "useRef is for mutable values that don't trigger re-renders. It's not for reactive state."
+      }
+    },
+    {
+      "id": "react-002",
+      "topic": "react",
+      "difficulty": "medium",
+      "question": "When does useEffect with an empty dependency array [] run?",
+      "options": [
+        "On every render",
+        "Only on mount (once)",
+        "Never",
+        "When any state changes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Empty dependency array means 'no dependencies' - the effect runs once after initial mount and cleanup runs on unmount.",
+      "trapExplanations": {
+        "0": "Running on every render happens when you provide NO dependency array at all, not an empty one.",
+        "2": "The effect definitely runs at least once on mount. 'Never' would mean the component logic is broken.",
+        "3": "If it ran on any state change, that would be the same as no dependency array. Empty array specifically means 'only on mount'."
+      }
+    },
+    {
+      "id": "react-003",
+      "topic": "react",
+      "difficulty": "medium",
+      "question": "What is the correct way to update state based on previous state?",
+      "options": [
+        "setState(state + 1)",
+        "setState(prev => prev + 1)",
+        "state = state + 1",
+        "setState = state + 1"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using the functional form setState(prev => prev + 1) ensures you're working with the latest state value, avoiding stale closure issues.",
+      "trapExplanations": {
+        "0": "setState(state + 1) can cause bugs with stale closures in async scenarios. The functional form is safer.",
+        "2": "Directly mutating state (state = state + 1) won't trigger re-renders. React state must be updated via setter.",
+        "3": "setState = state + 1 would reassign the setter function itself, breaking everything. This is invalid."
+      }
+    },
+    {
+      "id": "react-004",
+      "topic": "react",
+      "difficulty": "hard",
+      "question": "What causes unnecessary re-renders in React?",
+      "options": [
+        "Using useCallback",
+        "Creating new object/function references in render",
+        "Using React.memo",
+        "Using useMemo"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Creating new objects/functions in render means child components receiving them as props see 'new' values each time, triggering re-renders.",
+      "trapExplanations": {
+        "0": "useCallback PREVENTS unnecessary re-renders by memoizing functions. It's a solution, not a cause.",
+        "2": "React.memo PREVENTS re-renders by memoizing components. It's a performance optimization.",
+        "3": "useMemo PREVENTS unnecessary recalculations and re-renders by memoizing values."
+      }
+    },
+    {
+      "id": "react-005",
+      "topic": "react",
+      "difficulty": "easy",
+      "question": "What is JSX?",
+      "options": [
+        "A new programming language",
+        "A syntax extension that allows HTML-like code in JavaScript",
+        "A CSS framework",
+        "A testing library"
+      ],
+      "correctAnswer": 1,
+      "explanation": "JSX is a syntax extension for JavaScript that looks like HTML but compiles to React.createElement() calls.",
+      "trapExplanations": {
+        "0": "JSX is not a new language - it's a syntax extension that transpiles to regular JavaScript.",
+        "2": "JSX has nothing to do with CSS. It's for writing component structure, not styles.",
+        "3": "JSX is not related to testing. Testing libraries like Jest or React Testing Library are separate tools."
+      }
+    },
+    {
+      "id": "dbms-001",
+      "topic": "dbms",
+      "difficulty": "easy",
+      "question": "Which SQL clause is used to filter rows?",
+      "options": ["SELECT", "WHERE", "ORDER BY", "GROUP BY"],
+      "correctAnswer": 1,
+      "explanation": "WHERE clause filters rows based on specified conditions before any grouping or ordering occurs.",
+      "trapExplanations": {
+        "0": "SELECT specifies which columns to retrieve, not which rows to filter.",
+        "2": "ORDER BY sorts the result set after filtering. It doesn't filter rows.",
+        "3": "GROUP BY groups rows with same values, but doesn't filter them. Use HAVING to filter groups."
+      }
+    },
+    {
+      "id": "dbms-002",
+      "topic": "dbms",
+      "difficulty": "medium",
+      "question": "What is the difference between WHERE and HAVING?",
+      "options": [
+        "No difference, they are interchangeable",
+        "WHERE filters before grouping, HAVING filters after grouping",
+        "HAVING filters before grouping, WHERE filters after grouping",
+        "WHERE is for SELECT, HAVING is for UPDATE"
+      ],
+      "correctAnswer": 1,
+      "explanation": "WHERE filters individual rows before GROUP BY. HAVING filters groups after aggregation, allowing conditions on aggregate functions.",
+      "trapExplanations": {
+        "0": "They are NOT interchangeable. WHERE can't use aggregate functions; HAVING can.",
+        "2": "This is backwards. WHERE comes before GROUP BY in execution order, HAVING comes after.",
+        "3": "Both can be used in SELECT statements. This distinction is incorrect."
+      }
+    },
+    {
+      "id": "dbms-003",
+      "topic": "dbms",
+      "difficulty": "medium",
+      "question": "Which normal form eliminates transitive dependencies?",
+      "options": ["1NF", "2NF", "3NF", "BCNF"],
+      "correctAnswer": 2,
+      "explanation": "3NF (Third Normal Form) requires that non-key attributes depend only on the primary key, eliminating transitive dependencies.",
+      "trapExplanations": {
+        "0": "1NF only ensures atomic values and no repeating groups. It doesn't address dependencies.",
+        "1": "2NF eliminates partial dependencies (non-key depending on part of composite key), not transitive.",
+        "3": "BCNF is stricter than 3NF, handling cases where determinants aren't candidate keys. 3NF specifically targets transitive dependencies."
+      }
+    },
+    {
+      "id": "dbms-004",
+      "topic": "dbms",
+      "difficulty": "hard",
+      "question": "What does ACID stand for in database transactions?",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Addition, Consistency, Integrity, Durability",
+        "Atomicity, Concurrency, Isolation, Data",
+        "Accuracy, Consistency, Isolation, Durability"
+      ],
+      "correctAnswer": 0,
+      "explanation": "ACID properties ensure reliable transaction processing: Atomicity (all or nothing), Consistency (valid state), Isolation (concurrent independence), Durability (permanent once committed).",
+      "trapExplanations": {
+        "1": "Addition and Integrity are not part of ACID. The A stands for Atomicity.",
+        "2": "Concurrency is related but not the C in ACID. Data is too vague - D stands for Durability.",
+        "3": "Accuracy is close but incorrect. Atomicity specifically means transactions are indivisible units."
+      }
+    },
+    {
+      "id": "dbms-005",
+      "topic": "dbms",
+      "difficulty": "easy",
+      "question": "Which JOIN returns all rows from both tables?",
+      "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+      "correctAnswer": 3,
+      "explanation": "FULL OUTER JOIN returns all rows from both tables, with NULL values where there's no match on either side.",
+      "trapExplanations": {
+        "0": "INNER JOIN only returns rows where there's a match in BOTH tables. Non-matching rows are excluded.",
+        "1": "LEFT JOIN returns all rows from the left table plus matches from right. Right-only rows are excluded.",
+        "2": "RIGHT JOIN returns all rows from the right table plus matches from left. Left-only rows are excluded."
+      }
+    },
+    {
+      "id": "html-001",
+      "topic": "html-css",
+      "difficulty": "easy",
+      "question": "What is the correct HTML element for the largest heading?",
+      "options": ["<head>", "<h6>", "<h1>", "<heading>"],
+      "correctAnswer": 2,
+      "explanation": "<h1> is the largest heading element. Heading tags range from <h1> (largest) to <h6> (smallest).",
+      "trapExplanations": {
+        "0": "<head> is for document metadata (title, scripts, styles), not visible headings.",
+        "1": "<h6> is the SMALLEST heading, not the largest. The number indicates hierarchy, not size.",
+        "3": "<heading> is not a valid HTML element. Use <h1> through <h6> for headings."
+      }
+    },
+    {
+      "id": "html-002",
+      "topic": "html-css",
+      "difficulty": "medium",
+      "question": "What is the CSS Box Model order from inside to outside?",
+      "options": [
+        "Margin, Border, Padding, Content",
+        "Content, Padding, Border, Margin",
+        "Padding, Content, Border, Margin",
+        "Content, Border, Padding, Margin"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The box model from inside out: Content (actual content) → Padding (space around content) → Border → Margin (space outside border).",
+      "trapExplanations": {
+        "0": "This is the reverse order (outside to inside). Question asks inside to outside.",
+        "2": "Padding doesn't come before content. Content is the innermost part.",
+        "3": "Border doesn't come immediately after content. Padding sits between them."
+      }
+    },
+    {
+      "id": "html-003",
+      "topic": "html-css",
+      "difficulty": "medium",
+      "question": "What does `position: absolute` position an element relative to?",
+      "options": [
+        "The viewport",
+        "Its normal position",
+        "The nearest positioned ancestor",
+        "The document body"
+      ],
+      "correctAnswer": 2,
+      "explanation": "position: absolute positions relative to the nearest ancestor with position: relative/absolute/fixed. If none exists, it uses the document body.",
+      "trapExplanations": {
+        "0": "Viewport positioning is done by position: fixed, not absolute.",
+        "1": "Relative to its normal position is position: relative, not absolute.",
+        "3": "Document body is only used if NO positioned ancestor exists. It's not the default reference."
+      }
+    },
+    {
+      "id": "html-004",
+      "topic": "html-css",
+      "difficulty": "hard",
+      "question": "What is the specificity order from lowest to highest?",
+      "options": [
+        "ID, Class, Element, Inline",
+        "Element, Class, ID, Inline",
+        "Inline, ID, Class, Element",
+        "Class, Element, ID, Inline"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Specificity hierarchy: Element selectors (1) < Class/attribute selectors (10) < ID selectors (100) < Inline styles (1000).",
+      "trapExplanations": {
+        "0": "This puts ID before Class, which is wrong order. ID has higher specificity than Class.",
+        "2": "This is reversed (highest to lowest). Question asks lowest to highest.",
+        "3": "This incorrectly places Element higher than Class. Element selectors have lowest specificity."
+      }
+    },
+    {
+      "id": "html-005",
+      "topic": "html-css",
+      "difficulty": "easy",
+      "question": "Which CSS property is used to make a flex container?",
+      "options": [
+        "display: block",
+        "display: flex",
+        "display: inline",
+        "display: grid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "display: flex creates a flex container, enabling flexbox layout for its direct children (flex items).",
+      "trapExplanations": {
+        "0": "display: block creates a block-level element, not a flex container.",
+        "2": "display: inline creates an inline element, not a flex container.",
+        "3": "display: grid creates a grid container, which is a different layout system than flexbox."
+      }
+    }
+  ]
+}
